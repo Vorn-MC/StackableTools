@@ -104,7 +104,7 @@ Run `mise tasks` to list every task. `mise.lock` records the exact tool artifact
 
 ## Installation (User)
 1.  Download the `.jar` matching your loader and Minecraft version from the [Releases](https://github.com/YoannDev90/StackableTools/releases) page.
-2.  Fabric: install **Fabric Loader** and **Fabric API**. NeoForge: install the **NeoForge** build matching your Minecraft version (1.20.4 through 26.3).
+2.  Fabric: install **Fabric Loader**, **Fabric API**, and **Fabric Language Kotlin** (required because the mod is written in Kotlin). NeoForge: install the **NeoForge** build matching your Minecraft version (1.20.4 through 26.3).
 3.  Place the `.jar` in your `mods/` folder. For Horizon, use the native `.hmod` from [`horizon/`](horizon/README.md).
 
 See [the multi-loader architecture note](docs/architecture/multiloader.md) for supported combinations and build commands.

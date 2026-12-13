@@ -9,6 +9,10 @@ import net.minecraft.item.Items
 import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.entity.player.PlayerInventory
 import net.minecraft.entity.EquipmentSlot
+import net.minecraft.inventory.SimpleInventory
+import net.minecraft.screen.GenericContainerScreenHandler
+import net.minecraft.screen.ScreenHandlerType
+import net.minecraft.world.GameMode
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest
 import stackabletools.config.ConfigManager
@@ -125,6 +129,37 @@ public class StackableToolsMixinGameTest : FabricGameTest {
 			context.complete()
 		} else {
 			context.throwGameTestException("Helmet should be stackable in general inventory")
+		}
+	}
+
+	/**
+	 * Test quick-moving a stacked tool into a container.
+	 * The chest keeps the full stack instead of truncating it to one item.
+	 */
+	@GameTest(templateName = "fabric-gametest-api-v1:empty")
+	public fun testQuickMoveKeepsStackedToolsInContainer(context: TestContext) {
+		val player = context.createMockPlayer(GameMode.SURVIVAL)
+		val chest = SimpleInventory(27)
+		val handler = GenericContainerScreenHandler(
+			ScreenHandlerType.GENERIC_9X3,
+			1,
+			player.inventory,
+			chest,
+			3
+		)
+
+		player.inventory.setStack(0, ItemStack(Items.DIAMOND_PICKAXE, 8))
+		handler.quickMove(player, 54)
+
+		val chestCount = chest.getStack(0).count
+		val playerCount = player.inventory.getStack(0).count
+
+		if (chestCount == 8 && playerCount == 0) {
+			context.complete()
+		} else {
+			context.throwGameTestException(
+				"Quick-move lost items: chest=$chestCount, player=$playerCount (expected 8 and 0)"
+			)
 		}
 	}
 
