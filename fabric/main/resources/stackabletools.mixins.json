@@ -8,6 +8,7 @@
     "ElytraItemMixin",
     "InputSlotSplitMixin",
     "InventoryMixin",
+    "InventoryMaxCountMixin",
     "ItemStackMixin",
     "ScreenHandlerMixin",
     "TooltipMixin"

@@ -104,21 +104,29 @@ jobs:
         id: mod_info
         run: echo "mod_version=$(grep '^mod_version' gradle.properties | cut -d= -f2)" >> $GITHUB_OUTPUT
 
-      - name: Publish to CurseForge + Modrinth
+      - name: Publish Fabric to CurseForge + Modrinth
         if: steps.check_src.outputs.exists == 'true'
-        uses: tristankechlo/publish-mc-mod@v2.0.0
+        uses: Kir-Antipov/mc-publish@v3.3
         with:
-          mc-version: ${{ matrix.mc_ver }}
-          mod-version: ${{ steps.mod_info.outputs.mod_version }}
-          curseforge-id: ${{ secrets.CURSEFORGE_PROJECT_ID }}
           modrinth-id: ${{ secrets.MODRINTH_PROJECT_ID }}
-          version-range: ${{ matrix.version_range }}
-          version-type: "release"
-          loaders: "fabric"
-          fabric-glob: "dist/stackabletools-${{ steps.mod_info.outputs.mod_version }}-mc${{ matrix.id }}.jar"
-          changelog: "Release v${{ steps.mod_info.outputs.mod_version }} — Minecraft ${{ matrix.version_range }}"
-          curseforge-token: ${{ secrets.CURSEFORGE_API_KEY }}
+          modrinth-featured: true
+          modrinth-unfeature-mode: intersection
           modrinth-token: ${{ secrets.MODRINTH_API_TOKEN }}
+          modrinth-name: ${{ matrix.mc_ver }} - ${{ steps.mod_info.outputs.mod_version }} - Fabric
+          modrinth-version: ${{ matrix.mc_ver }}-${{ steps.mod_info.outputs.mod_version }}-Fabric
+          curseforge-id: ${{ secrets.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_API_KEY }}
+          curseforge-name: ""
+          curseforge-version: ""
+          version-type: release
+          loaders: fabric
+          files: dist/stackabletools-${{ steps.mod_info.outputs.mod_version }}-mc${{ matrix.id }}.jar
+          changelog: "Release v${{ steps.mod_info.outputs.mod_version }} — Minecraft ${{ matrix.version_range }}"
+          game-versions: ${{ matrix.version_range }}
+          game-version-filter: releases
+          dependencies: |
+            fabric-api(required)
+            fabric-language-kotlin(required)
 
   publish-neoforge:
     if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
