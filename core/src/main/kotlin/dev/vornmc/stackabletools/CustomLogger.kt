@@ -1,7 +1,7 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import org.slf4j.LoggerFactory
-import stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.ConfigManager
 
 object CustomLogger {
     private val logger = LoggerFactory.getLogger("stackabletools")

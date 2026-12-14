@@ -1,10 +1,10 @@
-package stackabletools.config
+package dev.vornmc.stackabletools.config
 
 import com.moandjiezana.toml.Toml
 import com.moandjiezana.toml.TomlWriter
 import java.io.File
 import java.nio.charset.StandardCharsets
-import stackabletools.CustomLogger
+import dev.vornmc.stackabletools.CustomLogger
 
 /**
  * TOML configuration manager.

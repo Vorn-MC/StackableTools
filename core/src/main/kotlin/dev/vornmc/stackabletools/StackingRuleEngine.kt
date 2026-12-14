@@ -1,7 +1,7 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
-import stackabletools.config.StackableToolsConfig
-import stackabletools.config.StackingCategory
+import dev.vornmc.stackabletools.config.StackableToolsConfig
+import dev.vornmc.stackabletools.config.StackingCategory
 
 enum class StackingRuleSource {
     DISABLED,

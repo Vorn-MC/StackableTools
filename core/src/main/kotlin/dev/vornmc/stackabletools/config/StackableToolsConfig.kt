@@ -1,4 +1,4 @@
-package stackabletools.config
+package dev.vornmc.stackabletools.config
 
 /**
  * Class representing the StackableTools mod configuration.

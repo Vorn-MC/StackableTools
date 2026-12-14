@@ -1,4 +1,4 @@
-package stackabletools.config
+package dev.vornmc.stackabletools.config
 
 /**
  * Enumeration of categories of items that can be handled by the stacking mod.

@@ -1,11 +1,11 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import stackabletools.config.StackableToolsConfig
-import stackabletools.config.StackingCategory
+import dev.vornmc.stackabletools.config.StackableToolsConfig
+import dev.vornmc.stackabletools.config.StackingCategory
 
 class StackingRuleEngineTest {
 
