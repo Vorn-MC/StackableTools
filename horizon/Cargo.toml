@@ -1,6 +1,6 @@
 [package]
 name = "stackabletools-horizon"
-version = "1.0.6"
+version = "2.0.0"
 edition = "2024"
 license = "CC0-1.0"
 publish = false
