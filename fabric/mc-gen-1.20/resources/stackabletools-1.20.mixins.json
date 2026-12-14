@@ -1,8 +1,8 @@
 {
   "required": false,
-  "package": "stackabletools.mixin",
+  "package": "dev.vornmc.stackabletools.mixin",
   "compatibilityLevel": "JAVA_17",
-  "plugin": "stackabletools.mixin.StackableToolsMixinPlugin",
+  "plugin": "dev.vornmc.stackabletools.mixin.StackableToolsMixinPlugin",
   "mixins": [
     "ItemStackDamageLegacyMixin",
     "ItemStackDamageEquipmentSlotMixin",

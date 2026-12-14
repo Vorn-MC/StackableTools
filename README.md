@@ -1,8 +1,8 @@
 # StackableTools
 
 [![Loaders](https://img.shields.io/badge/Loaders-Fabric%20%2B%20NeoForge%20%2B%20Horizon-orange.svg?style=for-the-badge)](docs/architecture/multiloader.md)
-[![License](https://img.shields.io/badge/License-CC0_1.0-green.svg?style=for-the-badge)](https://github.com/yoanndev90/StackableTools/blob/master/LICENSE)
-[![GitHub Release](https://img.shields.io/github/v/release/YoannDev90/StackableTools?style=for-the-badge)](https://github.com/yoanndev90/StackableTools/releases)
+[![License](https://img.shields.io/badge/License-CC0_1.0-green.svg?style=for-the-badge)](https://github.com/Vorn-MC/StackableTools/blob/main/LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/Vorn-MC/StackableTools?style=for-the-badge)](https://github.com/Vorn-MC/StackableTools/releases)
 [![Modrinth Downloads](https://img.shields.io/modrinth/dt/KrqAq3Cj?logo=modrinth&style=for-the-badge)](https://modrinth.com/mod/stackabletools)
 [![CurseForge Downloads](https://img.shields.io/curseforge/dt/1356234?logo=curseforge&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/stackabletools)
 [![Used in 0 modpacks on Modpack Index](https://www.modpackindex.com/badge/mod/87191/stackabletools/modpacks.svg?style=large)](https://www.modpackindex.com/modpacks?mods[]=87191)
@@ -102,12 +102,20 @@ mise run build:matrix  # Fabric + NeoForge generation JARs in dist/
 
 Run `mise tasks` to list every task. `mise.lock` records the exact tool artifacts.
 
+The generation-based build (`versions.json`, `fabric/mc-*`, `neoforge/mc-*` and
+`scripts/build-generation-jars.sh`) is kept as a documented exception to the organisation
+multi-project convention. It produces one JAR per supported Minecraft line.
+
 ## Installation (User)
-1.  Download the `.jar` matching your loader and Minecraft version from the [Releases](https://github.com/YoannDev90/StackableTools/releases) page.
+1.  Download the `.jar` matching your loader and Minecraft version from the [Releases](https://github.com/Vorn-MC/StackableTools/releases) page.
 2.  Fabric: install **Fabric Loader**, **Fabric API**, and **Fabric Language Kotlin** (required because the mod is written in Kotlin). NeoForge: install the **NeoForge** build matching your Minecraft version (1.20.4 through 26.3).
 3.  Place the `.jar` in your `mods/` folder. For Horizon, use the native `.hmod` from [`horizon/`](horizon/README.md).
 
 See [the multi-loader architecture note](docs/architecture/multiloader.md) for supported combinations and build commands.
+
+## Credits
+
+Created by Yoann. Maintained by VornMC.
 
 ## License
 CC0 1.0 Universal. See [LICENSE](LICENSE) for details.

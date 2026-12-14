@@ -5,11 +5,11 @@
   "name": "StackableTools",
   "description": "A mod that makes tools and other items stackable in Minecraft.",
   "authors": [
-    "Yoann"
+    "VornMC"
   ],
   "contact": {
-    "homepage": "https://github.com/YoannDev90/StackableTools",
-    "sources": "https://github.com/YoannDev90/StackableTools"
+    "homepage": "https://github.com/Vorn-MC/StackableTools",
+    "sources": "https://github.com/Vorn-MC/StackableTools"
   },
   "license": "CC0-1.0",
   "icon": "assets/stackabletools/icon.png",
@@ -17,7 +17,7 @@
   "entrypoints": {
     "main": [
       {
-        "value": "stackabletools.StackableTools",
+        "value": "dev.vornmc.stackabletools.StackableTools",
         "adapter": "kotlin"
       }
     ]
@@ -32,5 +32,8 @@
     "java": ">=${java_version}",
     "fabric-api": "*",
     "fabric-language-kotlin": "*"
-  }
+  },
+  "contributors": [
+    "Yoann"
+  ]
 }
