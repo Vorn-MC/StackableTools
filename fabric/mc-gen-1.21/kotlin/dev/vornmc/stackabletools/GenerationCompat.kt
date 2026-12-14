@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.item.Item

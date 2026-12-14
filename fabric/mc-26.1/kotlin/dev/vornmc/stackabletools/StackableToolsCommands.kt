@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import com.mojang.brigadier.arguments.BoolArgumentType
 import com.mojang.brigadier.arguments.LongArgumentType
@@ -11,8 +11,8 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.server.permissions.Permissions
-import stackabletools.config.ConfigManager
-import stackabletools.config.StackingCategory
+import dev.vornmc.stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.StackingCategory
 import java.awt.Desktop
 import java.io.File
 

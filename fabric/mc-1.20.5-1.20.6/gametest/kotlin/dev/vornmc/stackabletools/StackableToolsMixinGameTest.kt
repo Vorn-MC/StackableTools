@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import java.lang.reflect.Method
 
@@ -11,8 +11,8 @@ import net.minecraft.entity.player.PlayerInventory
 import net.minecraft.entity.EquipmentSlot
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest
-import stackabletools.config.ConfigManager
-import stackabletools.StackableToolsUtils
+import dev.vornmc.stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.StackableToolsUtils
 
 public class StackableToolsMixinGameTest : FabricGameTest {
 

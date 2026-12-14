@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.inventory.Slot
@@ -6,8 +6,8 @@ import org.spongepowered.asm.mixin.Mixin
 import org.spongepowered.asm.mixin.injection.At
 import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
-import stackabletools.StackableToolsUtils
-import stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.StackableToolsUtils
+import dev.vornmc.stackabletools.config.ConfigManager
 
 @Mixin(Slot::class)
 abstract class ArmorSlotMixin {

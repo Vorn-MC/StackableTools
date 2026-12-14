@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.Mixin
 import org.spongepowered.asm.mixin.injection.At
 import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
-import stackabletools.StackableToolsUtils
-import stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.StackableToolsUtils
+import dev.vornmc.stackabletools.config.ConfigManager
 
 @Mixin(AbstractContainerMenu::class)
 abstract class ScreenHandlerMixin {

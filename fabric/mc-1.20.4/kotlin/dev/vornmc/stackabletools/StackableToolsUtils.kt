@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import net.minecraft.item.ArmorItem
 import net.minecraft.item.ElytraItem
@@ -15,8 +15,8 @@ import net.minecraft.util.Identifier
 import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.screen.slot.Slot
 import java.util.concurrent.ConcurrentHashMap
-import stackabletools.config.ConfigManager
-import stackabletools.config.StackingCategory
+import dev.vornmc.stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.StackingCategory
 import net.minecraft.nbt.NbtCompound
 import net.minecraft.item.Items
 
@@ -170,7 +170,7 @@ object StackableToolsUtils {
     /**
      * Returns the configured maximum stack size for the given item stack.
      */
-    fun maxStackFor(stack: ItemStack, cfg: stackabletools.config.StackableToolsConfig.StackingConfig): Int {
+    fun maxStackFor(stack: ItemStack, cfg: dev.vornmc.stackabletools.config.StackableToolsConfig.StackingConfig): Int {
         val itemId = itemIdOf(stack)
         val shortItemId = itemId.substringAfter(':')
         return StackingRuleEngine.evaluate(

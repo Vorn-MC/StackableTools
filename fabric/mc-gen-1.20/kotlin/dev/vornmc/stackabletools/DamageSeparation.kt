@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import net.minecraft.entity.LivingEntity
 import net.minecraft.entity.player.PlayerEntity

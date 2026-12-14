@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.Unique
 import org.spongepowered.asm.mixin.injection.At
 import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
-import stackabletools.CustomLogger
-import stackabletools.StackableToolsUtils
+import dev.vornmc.stackabletools.CustomLogger
+import dev.vornmc.stackabletools.StackableToolsUtils
 
 @Mixin(ItemStack::class, priority = 900)
 abstract class ItemStackMixin {
@@ -42,7 +42,7 @@ abstract class ItemStackMixin {
                     CustomLogger.info("Forced separation: 1 tool used, ${leftover.count} fresh tools protected.")
 
                     if (!player.inventory.add(leftover)) {
-                        stackabletools.GenerationCompat.drop(player, leftover, false)
+                        dev.vornmc.stackabletools.GenerationCompat.drop(player, leftover, false)
                     }
 
                     stack.damageValue = 0

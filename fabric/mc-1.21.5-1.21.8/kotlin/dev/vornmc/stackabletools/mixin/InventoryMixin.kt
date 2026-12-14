@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.entity.player.PlayerInventory
 import net.minecraft.item.ItemStack
@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.At
 import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
-import stackabletools.CustomLogger
-import stackabletools.StackableToolsUtils
-import stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.CustomLogger
+import dev.vornmc.stackabletools.StackableToolsUtils
+import dev.vornmc.stackabletools.config.ConfigManager
 import net.minecraft.component.DataComponentTypes
 
 @Mixin(PlayerInventory::class)

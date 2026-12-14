@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.entity.player.PlayerInventory
 import net.minecraft.item.ArmorItem
@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.At
 import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
-import stackabletools.CustomLogger
-import stackabletools.StackableToolsUtils
-import stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.CustomLogger
+import dev.vornmc.stackabletools.StackableToolsUtils
+import dev.vornmc.stackabletools.config.ConfigManager
 
 /**
  * Mixin for the player's inventory to handle the insertion of items that can be stacked.

@@ -117,7 +117,7 @@ tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
     if (!enableGameTests.get()) {
-        exclude("stackabletools/StackableToolsNeoForgeGameTests*.class")
+        exclude("dev/vornmc/stackabletools/StackableToolsNeoForgeGameTests*.class")
     }
 
     from(project(":core").extensions.getByType(org.gradle.api.tasks.SourceSetContainer::class.java)["main"].output)

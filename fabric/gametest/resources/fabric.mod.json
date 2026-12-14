@@ -4,9 +4,11 @@
   "version": "1.0.0",
   "name": "StackableTools GameTests",
   "description": "Game tests for StackableTools mod",
-  "authors": ["Yoann"],
+  "authors": [
+    "VornMC"
+  ],
   "contact": {
-    "homepage": "https://github.com/YoannDev90/StackableTools"
+    "homepage": "https://github.com/Vorn-MC/StackableTools"
   },
   "license": "CC0-1.0",
   "icon": "assets/stackabletools/icon.png",
@@ -14,11 +16,11 @@
   "entrypoints": {
     "fabric-gametest": [
       {
-        "value": "stackabletools.StackableToolsGameTest",
+        "value": "dev.vornmc.stackabletools.StackableToolsGameTest",
         "adapter": "kotlin"
       },
       {
-        "value": "stackabletools.StackableToolsMixinGameTest",
+        "value": "dev.vornmc.stackabletools.StackableToolsMixinGameTest",
         "adapter": "kotlin"
       }
     ]
@@ -29,5 +31,8 @@
     "java": ">=21",
     "fabric-api": "*",
     "fabric-language-kotlin": "*"
-  }
+  },
+  "contributors": [
+    "Yoann"
+  ]
 }

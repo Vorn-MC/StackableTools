@@ -11,7 +11,7 @@ This directory contains the shared test mod metadata and documentation for the s
 
 ## Layout
 
-- `fabric/mc-<mcVersion>/gametest/kotlin/stackabletools/` — version-specific test sources.
+- `fabric/mc-<mcVersion>/gametest/kotlin/dev/vornmc/stackabletools/` — version-specific test sources.
 - `fabric/gametest/resources/fabric.mod.json` — shared test mod metadata.
 - `StackableToolsGameTest.kt` — stacking and configuration logic (14 tests).
 - `StackableToolsMixinGameTest.kt` — mixin behavior (15 tests).

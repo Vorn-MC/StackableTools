@@ -1,6 +1,6 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
-import stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.ConfigManager
 import java.nio.file.Files
 import java.nio.file.Paths
 import kotlin.concurrent.thread

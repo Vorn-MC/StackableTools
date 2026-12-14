@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
@@ -12,8 +12,8 @@ import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.screen.slot.Slot
 import java.util.concurrent.ConcurrentHashMap
 import net.minecraft.component.DataComponentTypes
-import stackabletools.config.ConfigManager
-import stackabletools.config.StackingCategory
+import dev.vornmc.stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.StackingCategory
 import net.minecraft.item.Items
 
 object StackableToolsUtils {
@@ -121,7 +121,7 @@ object StackableToolsUtils {
         }
     }
 
-    fun maxStackFor(stack: ItemStack, cfg: stackabletools.config.StackableToolsConfig.StackingConfig): Int {
+    fun maxStackFor(stack: ItemStack, cfg: dev.vornmc.stackabletools.config.StackableToolsConfig.StackingConfig): Int {
         val itemId = itemIdOf(stack)
         val shortItemId = itemId.substringAfter(':')
         return StackingRuleEngine.evaluate(

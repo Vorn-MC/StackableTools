@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.entity.EquipmentSlot
 import net.minecraft.entity.LivingEntity
@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.Unique
 import org.spongepowered.asm.mixin.injection.At
 import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
-import stackabletools.CustomLogger
-import stackabletools.StackableToolsUtils
+import dev.vornmc.stackabletools.CustomLogger
+import dev.vornmc.stackabletools.StackableToolsUtils
 
 @Mixin(ItemStack::class, priority = 900)
 abstract class ItemStackMixin {

@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import com.mojang.brigadier.arguments.BoolArgumentType
 import com.mojang.brigadier.arguments.LongArgumentType
@@ -10,8 +10,8 @@ import net.minecraft.server.command.CommandManager
 import net.minecraft.server.command.ServerCommandSource
 import net.minecraft.text.Text
 import net.minecraft.util.Identifier
-import stackabletools.config.ConfigManager
-import stackabletools.config.StackingCategory
+import dev.vornmc.stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.StackingCategory
 import java.awt.Desktop
 import java.io.File
 

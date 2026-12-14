@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import java.nio.charset.StandardCharsets
 
@@ -9,8 +9,8 @@ import net.minecraft.item.Items
 import net.minecraft.server.command.CommandManager
 import net.minecraft.text.Text
 import org.slf4j.LoggerFactory
-import stackabletools.CustomLogger
-import stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.CustomLogger
+import dev.vornmc.stackabletools.config.ConfigManager
 import java.io.File
 import java.awt.Desktop
 import java.nio.file.*

@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.item.ItemStack
 import org.spongepowered.asm.mixin.Mixin

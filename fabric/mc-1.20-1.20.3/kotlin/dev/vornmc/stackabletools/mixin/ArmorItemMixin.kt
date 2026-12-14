@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.item.ArmorItem
 import net.minecraft.item.Item
@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Pseudo
 import org.spongepowered.asm.mixin.injection.At
 import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
-import stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.ConfigManager
 
 /**
  * Mixin aimed at allowing armor pieces to be stacked beyond 1.

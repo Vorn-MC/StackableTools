@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import net.minecraft.SharedConstants
 import net.minecraft.world.item.Item

@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import java.lang.reflect.Method
 
@@ -9,10 +9,10 @@ import net.minecraft.item.Items
 import net.minecraft.block.Blocks
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest
-import stackabletools.StackableToolsUtils
-import stackabletools.config.ConfigManager
-import stackabletools.config.StackableToolsConfig
-import stackabletools.config.StackingCategory
+import dev.vornmc.stackabletools.StackableToolsUtils
+import dev.vornmc.stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.StackableToolsConfig
+import dev.vornmc.stackabletools.config.StackingCategory
 
 public class StackableToolsGameTest : FabricGameTest {
 

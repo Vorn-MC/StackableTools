@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.ModContainer

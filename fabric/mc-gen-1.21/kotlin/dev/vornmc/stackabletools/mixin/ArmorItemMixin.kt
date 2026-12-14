@@ -1,4 +1,4 @@
-package stackabletools.mixin
+package dev.vornmc.stackabletools.mixin
 
 import net.minecraft.item.Item
 import net.minecraft.item.Items
@@ -6,8 +6,8 @@ import org.spongepowered.asm.mixin.Mixin
 import org.spongepowered.asm.mixin.injection.At
 import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
-import stackabletools.config.ConfigManager
-import stackabletools.GenerationCompat
+import dev.vornmc.stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.GenerationCompat
 
 @Mixin(Item::class)
 abstract class ArmorItemMixin {

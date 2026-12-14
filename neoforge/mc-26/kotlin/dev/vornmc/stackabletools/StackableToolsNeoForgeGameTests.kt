@@ -1,4 +1,4 @@
-package stackabletools
+package dev.vornmc.stackabletools
 
 import com.mojang.serialization.MapCodec
 import net.minecraft.core.Holder
@@ -12,9 +12,9 @@ import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.neoforged.neoforge.event.RegisterGameTestsEvent
-import stackabletools.config.ConfigManager
-import stackabletools.config.StackableToolsConfig
-import stackabletools.config.StackingCategory
+import dev.vornmc.stackabletools.config.ConfigManager
+import dev.vornmc.stackabletools.config.StackableToolsConfig
+import dev.vornmc.stackabletools.config.StackingCategory
 
 internal object StackableToolsNeoForgeGameTests {
     private const val MOD_ID = "stackabletools"
