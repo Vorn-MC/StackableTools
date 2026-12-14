@@ -38,6 +38,19 @@ mise run build:matrix  # Fabric and NeoForge generation jars
 
 Run `mise tasks` for the full list. CI runs `.github/workflows/build.yml` and `gametest.yml`.
 
+## Build layout exception
+
+The generation-based build is kept instead of a root multi-project or Stonecutter. `versions.json`
+drives `scripts/build-generation-jars.sh`, which builds one JAR per Minecraft line from
+`fabric/mc-*` and `neoforge/mc-*`. Keep the per-version source trees and the generation script in
+sync; do not replace them with a single-version build without a dedicated migration.
+
+## Coordinates
+
+- Java and Kotlin package: `dev.vornmc.stackabletools`.
+- Maven group: `dev.vornmc`; artifact: `stackabletools`.
+- Mod ID, data namespace and config path stay `stackabletools`.
+
 ## Rules
 
 - Keep `versions.json`, the README version table and the loader metadata in sync.
