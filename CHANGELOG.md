@@ -16,3 +16,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Maven group is now `dev.vornmc`; the artifact stays `stackabletools`.
 - Metadata links point to `Vorn-MC/StackableTools`; the metadata author is `VornMC`
   with Yoann credited as the creator.
+- Horizon metadata version is now `2.0.0`, matching the Java mod version.

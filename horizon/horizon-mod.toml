@@ -1,6 +1,6 @@
 id = "stackabletools"
 name = "StackableTools"
-version = "1.0.6"
+version = "2.0.0"
 description = "Stack tools, potions, enchanted books, weapons, armour and elytra with configurable limits."
 authors = ["VornMC"]
 license = "CC0-1.0"
