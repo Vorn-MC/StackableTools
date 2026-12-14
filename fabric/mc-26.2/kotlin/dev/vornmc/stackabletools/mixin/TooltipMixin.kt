@@ -12,7 +12,7 @@ import dev.vornmc.stackabletools.StackableToolsUtils
 @Mixin(ItemStack::class)
 abstract class TooltipMixin {
 
-    @Inject(method = ["getTooltipLines"], at = [At("RETURN")])
+    @Inject(method = ["getTooltipLines"], at = [At("RETURN")], cancellable = true)
     private fun addStackingTooltip(cir: CallbackInfoReturnable<List<Component>>) {
         val stack = this as Any as ItemStack
         if (stack.isEmpty) return

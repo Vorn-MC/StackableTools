@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Hovering a stackable item no longer crashes the client with
+  `The call getTooltipLines is not cancellable`. The tooltip injector now declares
+  itself cancellable, as required before it can replace the returned tooltip list.
+
 ## [2.0.0]
 
 ### Changed

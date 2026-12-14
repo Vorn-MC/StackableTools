@@ -4,14 +4,33 @@ import java.lang.reflect.Method
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.network.chat.contents.TranslatableContents
+import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.TooltipFlag
 
 import net.fabricmc.fabric.api.gametest.v1.CustomTestMethodInvoker
 import dev.vornmc.stackabletools.config.ConfigManager
 import dev.vornmc.stackabletools.StackableToolsUtils
 
 public class StackableToolsMixinGameTest : CustomTestMethodInvoker {
+
+	@GameTest(structure = "fabric-gametest-api-v1:empty")
+	public fun testTooltipMixinAddsStackLine(context: GameTestHelper) {
+		val stack = ItemStack(Items.DIAMOND_PICKAXE, 5)
+		val lines = stack.getTooltipLines(Item.TooltipContext.EMPTY, null, TooltipFlag.NORMAL)
+		val hasStackLine = lines.any { line ->
+			val contents = line.contents
+			contents is TranslatableContents && contents.key == "stackabletools.tooltip.stack"
+		}
+
+		if (hasStackLine) {
+			context.succeed()
+		} else {
+			context.fail("Stackable tool tooltip should contain the stacking line")
+		}
+	}
 
 	@GameTest(structure = "fabric-gametest-api-v1:empty")
 	public fun testArmorItemMixinMaxStackSize(context: GameTestHelper) {
