@@ -1,0 +1,208 @@
+name: Prerelease
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Prerelease version, without the leading v"
+        type: string
+        required: true
+        default: "2.0.0-beta.1"
+      release-body:
+        description: "Changelog for this prerelease"
+        type: string
+        required: false
+        default: ""
+      run-tests:
+        description: "Run game tests after build"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    outputs:
+      fabric: ${{ steps.matrix.outputs.fabric }}
+      neoforge: ${{ steps.matrix.outputs.neoforge }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        run: |
+          FABRIC=$(jq -c '[.versions[] | {
+            id: .version,
+            mc_src: (.mcVersion // .version),
+            mc_ver: .minecraft_version,
+            fabric_api: .fabric_api_version,
+            yarn: (.yarn_mappings // ""),
+            loader: (.loader_version // "")
+          }]' versions.json)
+          echo "fabric={\"include\": $FABRIC}" >> "$GITHUB_OUTPUT"
+
+          NEOFORGE=$(jq -c -n '[
+            {id: "1.20", mc: "1.20.4", source: "1.20", neoforge: "20.4.253", metadata: "both", range: "[1.20.4,1.20.7)", java: "21"},
+            {id: "1.21", mc: "1.21.1", source: "1.21", neoforge: "21.1.268", metadata: "neoforge", range: "[1.21,1.21.9)", java: "21"},
+            {id: "1.21.9", mc: "1.21.11", source: "1.21.9", neoforge: "21.11.48", metadata: "neoforge", range: "[1.21.9,1.22)", java: "21"},
+            {id: "26", mc: "26.1", source: "26", neoforge: "26.1.2.130", metadata: "neoforge", range: "[26.1,26.4)", java: "25"}
+          ]')
+          echo "neoforge={\"include\": $NEOFORGE}" >> "$GITHUB_OUTPUT"
+
+  build-fabric:
+    needs: setup
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.setup.outputs.fabric) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: "25"
+          distribution: "zulu"
+          cache: "gradle"
+
+      - name: Install CI Maven mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/ci-mirrors.gradle ~/.gradle/init.d/ci-mirrors.gradle
+
+      - name: Make gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build ${{ matrix.id }}
+        run: |
+          PROPS=(-DmcVersion="${{ matrix.mc_src }}" -PmcVersion="${{ matrix.mc_src }}" -PsourceVersion="${{ matrix.mc_src }}" -Pminecraft_version="${{ matrix.mc_ver }}" -Pfabric_api_version="${{ matrix.fabric_api }}" -Pmod_version="${{ inputs.version }}")
+          [ -n "${{ matrix.yarn }}" ] && PROPS+=(-Pyarn_mappings="${{ matrix.yarn }}")
+          [ -n "${{ matrix.loader }}" ] && PROPS+=(-Ploader_version="${{ matrix.loader }}")
+          build_ok=false
+          for attempt in 1 2 3; do
+            if ./gradlew :clean :build "${PROPS[@]}" --no-daemon -q > build.log 2>&1; then
+              build_ok=true
+              break
+            fi
+            if ! grep -qE 'Could not (resolve|GET|HEAD|download)|429 Too Many Requests|Connection reset|Read timed out|Temporary failure in name resolution' build.log; then
+              cat build.log
+              exit 1
+            fi
+            echo "Dependency/network failure for ${{ matrix.id }} on attempt ${attempt}; retrying in $((attempt * 20))s..."
+            sleep $((attempt * 20))
+          done
+          if [ "$build_ok" != true ]; then
+            cat build.log
+            exit 1
+          fi
+
+      - name: Run game tests
+        if: inputs.run-tests
+        run: |
+          PROPS=(-DmcVersion="${{ matrix.mc_src }}" -PmcVersion="${{ matrix.mc_src }}" -PsourceVersion="${{ matrix.mc_src }}" -PtestSourceVersion="${{ matrix.mc_src }}" -Pminecraft_version="${{ matrix.mc_ver }}" -Pfabric_api_version="${{ matrix.fabric_api }}" -Pmod_version="${{ inputs.version }}" -PenableGameTests=true)
+          [ -n "${{ matrix.yarn }}" ] && PROPS+=(-Pyarn_mappings="${{ matrix.yarn }}")
+          [ -n "${{ matrix.loader }}" ] && PROPS+=(-Ploader_version="${{ matrix.loader }}")
+          ./gradlew runGameTest "${PROPS[@]}" --no-daemon -q
+
+      - name: Rename and upload JAR
+        run: |
+          VERSION="${{ inputs.version }}"
+          mv "build/libs/stackabletools-${VERSION}.jar" "build/libs/stackabletools-${VERSION}-mc${{ matrix.id }}.jar"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jar-mc-${{ matrix.id }}
+          path: build/libs/stackabletools-${{ inputs.version }}-mc${{ matrix.id }}.jar
+
+  build-neoforge:
+    needs: setup
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.neoforge) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: "zulu"
+          cache: "gradle"
+
+      - name: Install CI Maven mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/ci-mirrors.gradle ~/.gradle/init.d/ci-mirrors.gradle
+
+      - name: Make gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build NeoForge ${{ matrix.mc }}
+        run: |
+          ./gradlew :neoforge:clean :neoforge:build --no-daemon -q \
+            -PneoforgeSourceVersion="${{ matrix.source }}" \
+            -Pneoforge_version="${{ matrix.neoforge }}" \
+            -Pneoforge_minecraft_version="${{ matrix.mc }}" \
+            -Pneoforge_minecraft_dependency="${{ matrix.range }}" \
+            -PneoforgeMetadata="${{ matrix.metadata }}" \
+            -Pmod_version="${{ inputs.version }}"
+
+      - name: Run NeoForge game tests
+        if: matrix.id == '26' && inputs.run-tests
+        run: ./gradlew :neoforge:runGameTestServer --no-daemon -Pmod_version="${{ inputs.version }}"
+
+      - name: Rename and upload JAR
+        run: |
+          VERSION="${{ inputs.version }}"
+          mv "neoforge/build/libs/stackabletools-${VERSION}.jar" "neoforge/build/libs/stackabletools-${VERSION}-neoforge-mc${{ matrix.id }}.jar"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jar-neoforge-mc${{ matrix.id }}
+          path: neoforge/build/libs/stackabletools-${{ inputs.version }}-neoforge-mc${{ matrix.id }}.jar
+
+  release:
+    needs: [setup, build-fabric, build-neoforge]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download all JARs
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-jars
+
+      - name: Collect JARs
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          find dist-jars -name "*.jar" -exec cp {} dist/ \;
+          echo "Collected JARs:"
+          ls -lh dist/
+
+      - name: Check tag is available
+        run: |
+          if git rev-parse -q --verify "refs/tags/v${{ inputs.version }}" >/dev/null; then
+            echo "Tag v${{ inputs.version }} already exists" >&2
+            exit 1
+          fi
+
+      - name: Create GitHub prerelease
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: Prerelease v${{ inputs.version }}
+          body: ${{ inputs.release-body }}
+          generate_release_notes: true
+          prerelease: true
+          make_latest: false
+          files: dist/*.jar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
